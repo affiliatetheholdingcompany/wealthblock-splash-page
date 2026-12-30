@@ -1,0 +1,156 @@
+/* WealthBlock splash page, Peoples Company brand standards v2.0 */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("assets/fonts/eb-garamond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("assets/fonts/eb-garamond-italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pc-black: #07162C;
+  --pc-navy: #12406A;
+  --pc-medium-blue: #316F96;
+  --pc-blue: #00AEEF; /* dark backgrounds only */
+  --pc-light-blue: #D7EFFB;
+  --pc-white: #FFFFFF;
+  --photo: url("assets/peoples-company-field.webp");
+  --side: clamp(20px, 3.2vw, 48px);
+  --logo-height: clamp(56px, 5.65vw, 80px);
+}
+
+body { margin: 0; background: var(--pc-black); }
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pc-black);
+  color: var(--pc-white);
+  font-family: "Inter", sans-serif;
+}
+
+a:focus-visible { outline: 3px solid var(--pc-blue); outline-offset: 3px; }
+
+/* Logo, layered over the photo */
+.site-header { position: absolute; top: 18px; left: 0; z-index: 2; padding: 20px var(--side); }
+.site-header a { display: inline-block; line-height: 0; }
+.site-header img { display: block; width: clamp(210px, 21vw, 296px); height: auto; }
+
+/* Photo from the Peoples Company homepage. It fades to PC Black behind the text. */
+.hero {
+  flex: 1 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px 64px;
+  padding: calc(clamp(48px, 7vw, 96px) + var(--logo-height) + 40px) var(--side) 0;
+  background-color: var(--pc-black);
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(90deg,rgba(7,22,44,.95),rgba(7,22,44,.8) 38%,rgba(7,22,44,.5) 52%,rgba(7,22,44,.05) 74%),
+    linear-gradient(0deg,#07162C,rgba(7,22,44,0) 24%),
+    var(--photo);
+  background-size: auto, auto, cover;
+  background-position: 0 0, 0 0, center;
+}
+
+.message { flex: 1 1 320px; max-width: 760px; padding-bottom: clamp(0px, 5vw, 64px); }
+.message h1 {
+  margin: 0 0 24px;
+  font-family: "EB Garamond", serif;
+  font-weight: 500;
+  font-size: clamp(38px, 4.5vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+.message h1 em { display: inline-block; font-style: italic; color: var(--pc-blue); }
+.message br { display: none; } /* line breaks are for phones only */
+.message p { margin: 0 0 16px; max-width: 54ch; font-size: 18px; line-height: 1.65; }
+.message p:last-child { margin-bottom: 0; }
+
+/* Contact card, overlapping the photo and the footer */
+.card {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  flex: 0 1 400px;
+  min-height: 271px;
+  margin-bottom: -48px;
+  padding: 32px;
+  background: var(--pc-white);
+  border-radius: 12px;
+  color: var(--pc-black);
+}
+.card h2 { margin: 0 0 12px; font-family: "EB Garamond", serif; font-weight: 500; font-size: 26px; line-height: 1.25; }
+.card p { margin: 0 0 24px; font-size: 16px; line-height: 1.6; }
+.card p a { color: var(--pc-navy); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.card p a:hover { color: var(--pc-medium-blue); }
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--pc-medium-blue);
+  color: var(--pc-white);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: var(--pc-navy); }
+
+.site-footer { padding: 36px var(--side); background: var(--pc-black); color: var(--pc-light-blue); font-size: 14px; line-height: 1.6; }
+
+/* Portrait and square screens */
+@media (max-aspect-ratio: 13/10) {
+  .hero {
+    background-image: linear-gradient(0deg,#07162C,rgba(7,22,44,.76) 40%,rgba(7,22,44,.6)), var(--photo);
+    background-size: auto, cover;
+    background-position: 0 0, 70% bottom;
+  }
+}
+
+/* The card stacks under the text here, so the footer needs room for the overlap */
+@media (max-width: 860px) {
+  .site-footer { padding-top: 80px; }
+}
+
+/* Phones: the card sits right under the text. The corn is large and rises out of
+   the PC Black area, fading up behind the card and the text. */
+@media (max-width: 760px) {
+  .site-header { top: 13px; }
+  .hero {
+    row-gap: 38px;
+    padding-bottom: 130px;
+    background-image:
+      linear-gradient(0deg,#07162C,rgba(7,22,44,.4) 45px,rgba(7,22,44,.05) 95px,rgba(7,22,44,.05) 200px,rgba(7,22,44,.35) 340px,rgba(7,22,44,.64) 440px,rgba(7,22,44,.72) 530px,rgba(7,22,44,.88) 600px,#07162C 660px),
+      var(--photo);
+    background-size: auto, auto 1060px;
+    background-position: 0 0, 78% bottom;
+  }
+  /* Headline breaks: Peoples Company / has retired the / WealthBlock Platform */
+  .message h1 { min-height: 126px; font-size: clamp(28px, 9.8vw, 38px); }
+  .message h1 em, .message h1 br { display: inline; }
+  .message h1 .the { font-style: normal; color: var(--pc-white); }
+  .message p:last-child { margin-bottom: -25px; }
+  .card { min-height: 0; margin-bottom: 0; }
+  .site-footer { padding-top: 20px; }
+}
